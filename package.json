@@ -1,0 +1,37 @@
+{
+  "name": "claude-uos-desktop",
+  "version": "0.1.0",
+  "description": "Unofficial Claude desktop client for UnionTech UOS based on Electron",
+  "main": "src/main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux deb",
+    "pack": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.community.claude.uos",
+    "productName": "Claude UOS",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Network",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "deb": {
+      "synopsis": "Unofficial Claude desktop client for UOS",
+      "description": "Wraps Claude web app in a secure Electron shell for UOS desktops.",
+      "maintainer": "community"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}
