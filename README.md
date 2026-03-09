@@ -9,25 +9,74 @@
 - 默认禁用 `F12` 与 `Ctrl+R`（防误触）。
 - 可打包为 `.deb` 安装包，适配 UOS 分发方式。
 
-## 环境要求
+---
 
-- Node.js 18+
-- npm 9+
+## 你最关心：怎么安装？
 
-## 本地运行
+你有两种方式：
+
+### 方式 A：直接安装 `.deb`（推荐）
+
+如果你已经拿到了构建好的 `.deb` 文件（例如 `Claude UOS-0.1.0-amd64.deb`），在 UOS 里执行：
+
+```bash
+sudo apt install ./"Claude UOS-0.1.0-amd64.deb"
+```
+
+或用 `dpkg`：
+
+```bash
+sudo dpkg -i "Claude UOS-0.1.0-amd64.deb"
+sudo apt -f install
+```
+
+安装后可在应用菜单里搜索 **Claude UOS** 启动。
+
+### 方式 B：从源码构建再安装
+
+#### 1) 安装 Node.js / npm
+
+建议 Node.js 18+（或 20 LTS）。
+
+#### 2) 安装项目依赖
 
 ```bash
 npm install
-npm run start
 ```
 
-## 打包 UOS 安装包（deb）
+> 如果你网络/策略环境下访问 npm 官方源失败（例如 403），可切换镜像后重试：
+
+```bash
+npm config set registry https://registry.npmmirror.com
+npm install
+```
+
+#### 3) 构建 `.deb` 包
 
 ```bash
 npm run dist:linux
 ```
 
-打包产物在 `dist/` 目录。
+构建完成后，安装 `dist/` 目录下生成的 `.deb`：
+
+```bash
+sudo apt install ./dist/*.deb
+```
+
+---
+
+## 仅临时运行（不安装）
+
+```bash
+npm run start
+```
+
+---
+
+## 环境要求
+
+- Node.js 18+
+- npm 9+
 
 ## 说明
 
